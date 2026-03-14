@@ -7,7 +7,7 @@ type DeckProps = {
   deck: Deck
 }
 
-const TEST_ACC_NAME = 'kukus'
+export const TEST_ACC_NAME = 'Vika'
 
 export const DeckItem = ({ deck }: DeckProps) => {
   const isTestingDeck = deck.author.name === TEST_ACC_NAME

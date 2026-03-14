@@ -1,11 +1,22 @@
 import { Dispatch } from 'redux'
 import { decksAPI, UpdateDeckParams } from './decks-api.ts'
 import { addDeckAC, deleteDeckAC, setDecksAC, updateDeckAC } from './decks-reducer.ts'
+import { setAppStatusAC } from '../../app/app-reducer.ts'
 
-export const fetchDecksTC = () => (dispatch: Dispatch) => {
-  decksAPI.fetchDecks().then((res) => {
+export const fetchDecksTC = () => async (dispatch: Dispatch) => {
+ dispatch(setAppStatusAC('loading'))
+  try {
+    const res = await decksAPI.fetchDecks()
     dispatch(setDecksAC(res.data.items))
-  })
+  } catch (error) {
+   console.error(error)
+  }
+  finally {
+    dispatch(setAppStatusAC('idle'))
+  }
+  // decksAPI.fetchDecks().then((res) => {
+  //   dispatch(setDecksAC(res.data.items))
+  // })
 }
 
 export const addDeckTC = (name: string) => async (dispatch: Dispatch) => {
