@@ -12,6 +12,7 @@ export const App = () => {
       <Decks />
       <GlobalError />
       {status === 'loading' && <LinearLoader />}
+      <footer>jehruoiwahsofidhsdoipgfopadsgiodshagoihsdfkgksdjg</footer>
     </div>
   )
 }
