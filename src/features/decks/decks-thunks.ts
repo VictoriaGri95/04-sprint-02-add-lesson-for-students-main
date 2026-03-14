@@ -3,6 +3,7 @@ import { decksAPI, UpdateDeckParams } from './decks-api.ts'
 import { addDeckAC, deleteDeckAC, setDecksAC, updateDeckAC } from './decks-reducer.ts'
 import { setAppStatusAC } from '../../app/app-reducer.ts'
 import { AxiosError } from 'axios'
+import { handleError } from '../../common/utils/handle-error.ts'
 
 export const fetchDecksTC = () => async (dispatch: Dispatch) => {
   dispatch(setAppStatusAC('loading'))
@@ -36,15 +37,16 @@ export const updateDeckTC = (params: UpdateDeckParams) => async (dispatch: Dispa
     const res = await decksAPI.updateDeck(params)
     dispatch(updateDeckAC(res.data))
   } catch (error) {
-    let errorMessage
-    if (error instanceof AxiosError) {
-      errorMessage = error.response ? error.response?.data.errorMessages[0].message : error.message
-    } else if (error instanceof Error) {
-      errorMessage = error.message
-    } else {
-      errorMessage = 'Something went wrong'
-    }
-
-    console.log(errorMessage )
+    handleError(error, dispatch)
+    // let errorMessage
+    // if (error instanceof AxiosError) {
+    //   errorMessage = error.response ? error.response?.data.errorMessages[0].message : error.message
+    // } else if (error instanceof Error) {
+    //   errorMessage = error.message
+    // } else {
+    //   errorMessage = 'Something went wrong'
+    // }
+    //
+    // console.log(errorMessage )
   }
 }

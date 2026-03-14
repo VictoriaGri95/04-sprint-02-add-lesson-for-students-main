@@ -11,14 +11,21 @@ export const appReducer = (state: AppStateType = initialState, action: ActionsTy
   switch (action.type) {
     case 'setAppStatus':
       return { ...state, status: action.status }
+    case 'setAppError':
+      return { ...state, error: action.error }
     default:
       return state
   }
 }
 
-type ActionsType = ReturnType<typeof setAppStatusAC>
+type ActionsType = ReturnType<typeof setAppStatusAC> | ReturnType<typeof setAppErrorAC>
 
 export const setAppStatusAC = (status: RequestStatusType) => ({
   type: 'setAppStatus' as const,
   status,
+})
+
+export const setAppErrorAC = (error: string | null) => ({
+  type: 'setAppError' as const,
+  error,
 })
