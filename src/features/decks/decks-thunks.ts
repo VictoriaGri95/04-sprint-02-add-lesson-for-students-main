@@ -4,14 +4,13 @@ import { addDeckAC, deleteDeckAC, setDecksAC, updateDeckAC } from './decks-reduc
 import { setAppStatusAC } from '../../app/app-reducer.ts'
 
 export const fetchDecksTC = () => async (dispatch: Dispatch) => {
- dispatch(setAppStatusAC('loading'))
+  dispatch(setAppStatusAC('loading'))
   try {
     const res = await decksAPI.fetchDecks()
     dispatch(setDecksAC(res.data.items))
   } catch (error) {
-   console.error(error)
-  }
-  finally {
+    console.error(error)
+  } finally {
     dispatch(setAppStatusAC('idle'))
   }
   // decksAPI.fetchDecks().then((res) => {

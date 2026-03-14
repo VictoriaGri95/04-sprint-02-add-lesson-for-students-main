@@ -2,6 +2,7 @@ type MyComponentProps = {
   items: any[]
   defaultItem: any
 }
+
 function MyComponent(props: MyComponentProps) {
   console.log(props)
   return <p>some content</p>
